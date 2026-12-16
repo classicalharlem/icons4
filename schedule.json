@@ -1,0 +1,11 @@
+{
+  "_how_to_edit": "Change a release date below and commit. The site rebuilds itself every morning at about 5 AM Eastern and on every commit. An episode goes public on the first build at or after its release time. Release times are Eastern (-05:00).",
+  "preview_path": "preview-58f4cea971",
+  "episodes": [
+    { "n": 1, "release": "2027-01-12T05:00:00-05:00" },
+    { "n": 2, "release": "2027-01-19T05:00:00-05:00" },
+    { "n": 3, "release": "2027-01-26T05:00:00-05:00" },
+    { "n": 4, "release": "2027-02-02T05:00:00-05:00" },
+    { "n": 5, "release": "2027-02-09T05:00:00-05:00" }
+  ]
+}
