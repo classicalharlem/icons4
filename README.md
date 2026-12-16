@@ -22,10 +22,10 @@ To publish an episode early, set its date to the past and commit. To rebuild rig
 Embed code for partners (one episode):
 
 ```html
-<iframe src="https://classicalharlem.github.io/icons4/embed/?ep=1" width="100%" height="260" style="border:0;max-width:760px" title="ICONS 4 from The Classical Theatre of Harlem" loading="lazy"></iframe>
+<iframe src="https://classicalharlem.github.io/icons4/embed/?ep=1" width="100%" height="400" style="border:0;max-width:760px" title="ICONS 4 from The Classical Theatre of Harlem" loading="lazy"></iframe>
 ```
 
-All five episodes: use `/embed/` and `height="820"`.
+All five episodes: use `/embed/` and `height="1050"`.
 
 ## Tracking
 
