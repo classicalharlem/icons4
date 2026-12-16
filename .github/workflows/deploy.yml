@@ -1,0 +1,50 @@
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every day at 10:07 UTC (5:07 AM Eastern). GitHub may start scheduled runs a few minutes late.
+    - cron: "7 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reassemble audio uploaded in parts
+        run: |
+          cd src/audio
+          for first in *.part1; do
+            [ -e "$first" ] || continue
+            name="${first%.part1}"
+            cat $(ls "$name".part* | sort -V) > "$name"
+            rm "$name".part*
+          done
+          ls -la
+      - name: Build site
+        run: python3 build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
